@@ -1,0 +1,23 @@
+{
+  "name": "audio-player",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "start": "node server.js"
+  },
+  "devDependencies": {
+    "fast-glob": "^3.3.3",
+    "sass": "^1.89.2",
+    "typescript": "~5.8.3",
+    "vite": "^7.0.4",
+    "vite-plugin-svg-icons": "^2.0.1"
+  },
+  "dependencies": {
+    "redom": "^4.3.0",
+    "redom-router": "^1.0.2"
+  }
+}

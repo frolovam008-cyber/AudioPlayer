@@ -1,0 +1,30 @@
+.icon-heart {
+  width:15px;
+  height: 25px;
+  stroke: $color-heart-stroke;
+  stroke-width: 10;
+  color: $color-heart-fill;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.btn__favorite.active .icon-heart {
+  stroke: $color-heart-active;
+  color: $color-heart-active;
+  transform: scale(1.2);
+  animation: heart-bounce 0.3s ease;
+}
+
+@keyframes heart-bounce {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.3);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1.2);
+  }
+}

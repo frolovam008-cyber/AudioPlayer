@@ -1,0 +1,29 @@
+/* Vendor */
+/* ------------------------------------ */
+// @import "vendor/swiper.scss";
+// @import "vendor/tippy.scss";
+
+/* Global */
+/* ------------------------------------ */
+@import "./scss/global/variables";
+@import "./scss/global/mixins";
+@import "./scss/global/fonts";
+@import "./scss/global/reboot";
+@import "./scss/global/container";
+@import "./scss/global/visually-hidden";
+
+
+/* Blocks */
+/* ------------------------------------ */
+@import "./scss/blocks/header";
+@import "./scss/blocks/audio";
+@import "./scss/blocks/player";
+@import "./scss/blocks/btn";
+@import "./scss/blocks/icon";
+@import "./scss/blocks/track";
+@import "./scss/blocks/logo";
+@import "./scss/blocks/um";
+@import "./scss/blocks/profile";
+@import "./scss/blocks/track-card";
+@import "./scss/blocks/footer";
+

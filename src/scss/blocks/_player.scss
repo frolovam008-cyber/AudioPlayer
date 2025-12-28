@@ -1,0 +1,152 @@
+/* Основной контейнер плеера */
+.player {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  min-width: 1300px;
+  font-family: 'Arial', sans-serif;
+  background-color: #0d0d0d; 
+  padding: 10px 30px;
+  border-radius: 10px;
+  color: #ffd700; 
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  overflow: hidden;
+}
+
+/* Контейнер кнопок управления */
+.player__controls {
+  display: flex;
+  gap: 15px;
+  z-index: 2;
+}
+
+/* Круглые кнопки */
+.player__btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(145deg, #ffd700, #b8860b); 
+  color: #fff8dc;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 15px rgba(184, 134, 11, 0.5);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.3s, color 0.3s;
+  position: relative;
+}
+
+/* Текст внутри кнопки (для анимации цифр) */
+.player__btn-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+/* Анимация текста при наведении */
+.player__btn:hover .btn-text {
+  transform: scale(1.3) rotate(-10deg);
+}
+
+/* Hover эффект для кнопки */
+.Player__btn:hover {
+  transform: scale(1.2) rotate(10deg);
+  box-shadow: 0 10px 25px rgba(255, 215, 0, 0.7);
+  background: linear-gradient(145deg, #ffe066, #daa520);
+  color: #fff8dc;
+}
+
+/* Нажатие кнопки */
+.player__btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 3px 10px rgba(184, 134, 11, 0.5);
+}
+
+/* Пульсация кнопки Play при проигрывании */
+.player__btn.playing {
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 5px 15px rgba(255, 215, 0, 0.5); }
+  50% { transform: scale(1.3); box-shadow: 0 10px 25px rgba(255, 215, 0, 0.7); }
+  100% { transform: scale(1); box-shadow: 0 5px 15px rgba(255, 215, 0, 0.5); }
+}
+
+/* Таймлайн */
+.player__timeline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  z-index: 2;
+}
+
+/* Прогресс-бар */
+.player__progress {
+  flex: 1;
+  appearance: none;
+  height: 8px;
+  background: #b8860b;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.player__progress::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffd700;
+  box-shadow: 0 0 5px rgba(255, 215, 0, 0.8);
+  transition: transform 0.2s;
+}
+
+.player__progress::-webkit-slider-thumb:hover {
+  transform: scale(1.3);
+}
+
+/* Контейнер для анимированных волн */
+.player__wave {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Волны вокруг плеера */
+.wave {
+  position: absolute;
+  border: 2px solid #ffd700;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0.5;
+  animation: waveAnim 2s infinite;
+}
+
+.wave:nth-child(1) { animation-delay: 0s; }
+.wave:nth-child(2) { animation-delay: 0.4s; }
+.wave:nth-child(3) { animation-delay: 0.8s; }
+.wave:nth-child(4) { animation-delay: 1.2s; }
+.wave:nth-child(5) { animation-delay: 1.6s; }
+
+@keyframes waveAnim {
+  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.5; }
+  50% { transform: translate(-50%, -50%) scale(1); opacity: 0.1; }
+  100% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.5; }
+}

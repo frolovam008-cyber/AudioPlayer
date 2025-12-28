@@ -1,0 +1,48 @@
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  gap: 10px;
+  cursor: pointer;
+
+  &__favorite {
+    padding: 5px;
+  }
+
+  &__style{
+  display: flex;
+  align-items: center;
+  padding: 5px 10px;
+  background-color: transparent;
+  border: none;
+  border-radius: 50%;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.8),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.15), 0 4px 6px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease;
+  &.active {
+    box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.2),
+      inset -4px -4px 8px rgba(255, 255, 255, 0.8);
+  }
+
+  }
+}
+
+
+// .btn--clear {
+
+// }
+// .btn--pagination {
+
+// }
+
+.btn--favorites {
+  padding: 15px 25px;
+  border-radius: 10%;
+}
+
+.btn--audio {
+  padding: 15px 25px;
+  border-radius: 10%;
+}
