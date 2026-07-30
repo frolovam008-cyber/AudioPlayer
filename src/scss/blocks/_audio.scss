@@ -1,20 +1,74 @@
 .audio {
+    width: 100%;
+    height: 100%;
+
   &__container {
     width: 100%;
+    height: calc(100% - 10px);
+    min-height: auto;
     display: grid;
-    grid-template-columns: 250px 1fr;
-    min-height: 100vh; 
+    grid-template-columns: 250px 1fr;}
+
+
+  &__track {
+    height: 100%;
+    min-height: 0;
+    width: 100%;
+    min-width: 700px;
+  }
+  &__table-scroll {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+
+    /* Firefox */
+    scrollbar-width: none;
+
+    /* IE / Edge legacy */
+    -ms-overflow-style: none;
+  }
+
+  /* Chrome / Safari / Edge Chromium */
+  &__table-scroll::-webkit-scrollbar {
+    display: none;
   }
 
   &__aside {
-    padding: 20px 10px;
+    padding: 50px 10px 20px 10px;
     display: flex;
     flex-direction: column;
     align-items: start;
-    justify-content: flex-start;
-    gap: 10px;
-    height: 100vh;
+    gap: 35px;
+    height: 100%;
+    min-height: 500px;
     overflow-y: auto;
+
+        /* Firefox */
+    scrollbar-width: none;
+
+    /* IE / Edge legacy */
+    -ms-overflow-style: none;
+  }
+
+  /* Chrome / Safari / Edge Chromium */
+  &__aside::-webkit-scrollbar {
+    display: none;
+  }
+
+  &__card{
+    display: flex;
+
+    
+    width: 100%;
+  }
+
+  &__nav{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap:10px;
+  
   }
 
   &__table {
@@ -32,16 +86,19 @@
     border-bottom: 1px solid rgba($color-black, 0.2);
     background-color: transparent;
     transition: background-color 0.2s ease;
-  
-  &:hover,
-  &:focus-within {
-    background-color: rgba($color-black, 0.1); // подсветка при наведении
-  }
 
-  &.playing {
-    background-color: rgba($color-black, 0.1); // подсветка при воспроизведении
+    &:hover,
+    &:focus-within {
+      background-color: rgba($color-black, 0.1); // подсветка при наведении
+    }
+
+    &.playing {
+      background-color: rgba(
+        $color-black,
+        0.1
+      ); // подсветка при воспроизведении
+    }
   }
-}
 
   &__table th,
   &__table td {
@@ -81,7 +138,7 @@
     width: 50px;
     height: 50px;
     border-radius: 50%;
-   }
+  }
 
   &__track-info {
     display: flex;
@@ -90,149 +147,90 @@
     gap: 10px;
   }
 
-  &__track-actions {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 10px;
-  }
-
   .audio__track-play {
-  position: relative;
-  display: inline-block;
-  border: none;
-  padding: 0;
-  background: none;
-  cursor: pointer;
-  border-radius: 50%;
-  overflow: hidden;
-
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,0);
-    transition: background-color 0.2s ease;
-    z-index: 1;
-  }
-
-  &:hover::after,
-  &:focus::after {
-    background: rgba(0,0,0,0.4);
-  }
-
-  & img.audio__track-cover {
-    display: block;
-    width: 50px;
-    height: 50px;
+    position: relative;
+    display: inline-block;
+    border: none;
+    padding: 0;
+    background: none;
+    cursor: pointer;
     border-radius: 50%;
-    object-fit: cover;
+    overflow: hidden;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0);
+      transition: background-color 0.2s ease;
+      z-index: 1;
+    }
+
+    &:hover::after,
+    &:focus::after {
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    & img.audio__track-cover {
+      display: block;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    & .audio__icon-wrapper {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    & svg.audio__icon-play {
+      width: 24px;
+      height: 24px;
+      fill: white;
+      opacity: 0.8;
+      transform: scale(1);
+      transition:
+        transform 0.3s ease-in-out,
+        fill 0.2s ease,
+        opacity 0.2s ease;
+    }
+
+    &:hover svg.audio__icon-play,
+    &:focus svg.audio__icon-play {
+      transform: scale(1.5);
+      fill: rgb(139, 139, 59);
+      opacity: 1;
+    }
+
+    &.is-playing svg.audio__icon-play {
+      transform: scale(1.2);
+      fill: rgb(187, 185, 67);
+    }
   }
 
-  & .audio__icon-wrapper {
-    position: absolute;
-    inset: 0;
+  &__track-card-container {
+    width: 100%;
+  }
+
+  &__game {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 2;
-    pointer-events: none;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-center;
+    gap: 10px;
+    width: 100%;
+    border-radius: 50%;
   }
 
-  & svg.audio__icon-play {
-    width: 24px;
-    height: 24px;
-    fill: white;
-    opacity: 0.8;
-    transform: scale(1);
-    transition: transform 0.3s ease-in-out, fill 0.2s ease, opacity 0.2s ease;
-  }
-
-  &:hover svg.audio__icon-play,
-  &:focus svg.audio__icon-play {
-    transform: scale(1.5);
-    fill: rgb(139, 139, 59);
-    opacity: 1;
-  }
-
-  &.is-playing svg.audio__icon-play {
-    transform: scale(1.2); 
-    fill: rgb(187, 185, 67);           
+  &__game-avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
   }
 }
-
-&__track-card-container{
-  width: 100%;
-}
-
-//   &__track-play {
-//   position: relative;
-//   display: inline-block;
-//   border: none;
-//   padding: 0;
-//   background: none;
-//   cursor: pointer;
-//   border-radius: 50%;
-//   overflow: hidden;
-
-//   // затемняющий слой
-//   &::after {
-//     content: "";
-//     position: absolute;
-//     inset: 0;
-//     background: rgba(0, 0, 0, 0);
-//     transition: background 0.2s ease;
-//     z-index: 1; // слой под svg
-//   }
-
-//   &__icon-wrapper{
-
-//   }
-//   // svg поверх картинки
-//   & .audio__icon-play {
-//     position: absolute;
-//     inset: 0;
-//     margin: auto;
-//     width: 24px;
-//     height: 24px;
-//     fill: white;
-//     opacity: 0.8;
-//     pointer-events: none;
-//     transition: transform 0.3s ease-in-out, fill 0.2s ease, opacity 0.2s ease;
-//     z-index: 2; // svg выше затемнения
-//   }
-
-//   &:hover::after,
-//   &:focus::after {
-//     background: rgba(0, 0, 0, 0.4);
-//   }
-
-//   &:hover .audio__icon-play,
-//   &:focus .audio__icon-play {
-//     transform: scale(1.5);
-//     fill: #ff0;
-//     opacity: 1;
-//   }
-// }
-
-&__game{
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-center;
-  gap:10px;
-  width:100%;
-  border-radius: 50%;
-  
-}
-
-&__game-avatar{
-  width:150px;
-  height:150px;
-  border-radius: 50%;
-
-}
-
-}
-
-
