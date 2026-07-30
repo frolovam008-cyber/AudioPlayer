@@ -125,7 +125,7 @@ audio-player/
 # 🎬 Demo
 
 <p align="center">
-  <img src="./assets/images/audioplayer/audioplayer-demo.gif" alt="Audio Player Demo" width="900">
+  <img src="./src/assets/images/audioplayer/audioplayer-demo.gif" alt="Audio Player Demo" width="900">
 </p>
 
 ---
@@ -134,7 +134,7 @@ audio-player/
 
 | Home | Playlist | Player |
 |------|----------|---------|
-| <img src="./assets/images/audioplayer/audioplayer-1.jpeg" width="260"> | <img src="./assets/images/audioplayer/audioplayer-2.jpeg" width="260"> | <img src="./assets/images/audioplayer/audioplayer-3.jpeg" width="260"> |
+| <img src="./src/assets/images/audioplayer/audioplayer-1.jpeg" width="260"> | <img src="./src/assets/images/audioplayer/audioplayer-2.jpeg" width="260"> | <img src="./src/assets/images/audioplayer/audioplayer-3.jpeg" width="260"> |
 
 ---
 
